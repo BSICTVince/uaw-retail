@@ -1,187 +1,354 @@
-/* UA Worldwide Custom Styles */
+/* Immersive Experience Styles */
 
-/* Hero carousel navigation arrows */
-.carousel-nav-btn {
-    @apply bg-black text-white w-12 h-12 flex items-center justify-center 
-           transition-all duration-300 hover:bg-white hover:text-black border-2 border-black;
+/* Hero Section */
+.hero-container {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
 }
 
-/* Product card hover effects */
-.product-card {
-    @apply relative overflow-hidden bg-white transition-all duration-300;
+.hero-title {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(4rem, 15vw, 20rem);
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
 }
 
-/* Category link styles */
-.category-link {
-    @apply relative py-2 text-lg font-semibold uppercase tracking-wider transition-all duration-300;
-    color: rgba(0, 0, 0, 0.7);
+.hero-subtitle {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 300;
+  font-style: italic;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
 }
 
-.category-link:hover {
-    @apply text-black;
-    padding-left: 1rem;
+/* Manifesto Section */
+.manifesto-text {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.5rem, 4vw, 4rem);
+  line-height: 1.3;
+  font-weight: 300;
 }
 
-.category-link::before {
-    content: '';
-    @apply absolute left-0 top-1/2 -translate-y-1/2 h-[2px] bg-black transition-all duration-300;
-    width: 0;
+.manifesto-highlight {
+  font-style: italic;
+  color: rgba(255, 255, 255, 0.6);
 }
 
-.category-link:hover::before {
-    width: 0.75rem;
+/* Collection Section */
+.collection-title {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(6rem, 20vw, 30rem);
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
 }
 
-.category-link.active {
-    @apply text-black;
-    padding-left: 1rem;
+.collection-title-fill {
+  color: #fff;
+  -webkit-text-stroke: none;
 }
 
-.category-link.active::before {
-    width: 0.75rem;
+/* Product Showcase */
+.product-showcase {
+  position: relative;
 }
 
-/* Button styles */
-.btn-primary {
-    @apply bg-black text-white border-2 border-black uppercase font-bold 
-           tracking-wider transition-all duration-300 px-8 py-3 
-           hover:bg-white hover:text-black;
-    border-radius: 0;
+.product-image-container {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3/4;
 }
 
-.btn-secondary {
-    @apply bg-transparent text-black border-2 border-black uppercase font-bold 
-           tracking-wider hover:bg-black hover:text-white transition-all duration-300 px-8 py-3;
-    border-radius: 0;
+.product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.btn-link {
-    @apply text-black uppercase tracking-widest text-sm font-semibold;
-    text-underline-offset: 4px;
+.product-image-container:hover .product-image {
+  transform: scale(1.08);
 }
 
-.btn-link:hover {
-    @apply underline;
+.product-number {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(8rem, 25vw, 40rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.15);
+  position: absolute;
+  z-index: -1;
 }
 
-/* Input styles */
-.input-field {
-    @apply border-2 bg-transparent px-4 py-3 transition-colors font-medium outline-none;
-    border-color: rgba(0, 0, 0, 0.1);
-    border-radius: 0;
+/* Lookbook Grid */
+.lookbook-item {
+  position: relative;
+  overflow: hidden;
 }
 
-.input-field::placeholder {
-    color: rgba(0, 0, 0, 0.3);
+.lookbook-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.input-field:focus {
-    @apply border-black;
+.lookbook-item:hover .lookbook-image {
+  transform: scale(1.05);
 }
 
-/* Section heading */
-.section-heading {
-    @apply text-4xl md:text-6xl font-bold uppercase tracking-tight;
-    font-family: "Anton", sans-serif;
+.lookbook-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 10, 0);
+  transition: background 0.5s ease;
 }
 
-/* Sold out badge */
-.sold-out-badge {
-    @apply absolute top-4 left-4 bg-black text-white text-xs font-bold uppercase 
-           tracking-wider px-3 py-1;
+.lookbook-item:hover .lookbook-overlay {
+  background: rgba(10, 10, 10, 0.3);
 }
 
-/* Mobile menu */
-.mobile-menu-link {
-    @apply text-2xl font-bold uppercase tracking-wider text-black 
-           transition-all duration-300;
+/* Navigation */
+.nav-minimal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 2rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  mix-blend-mode: difference;
 }
 
-.mobile-menu-link:hover {
-    padding-left: 1rem;
+.nav-logo {
+  font-family: "Anton", sans-serif;
+  font-size: 1.25rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-/* Animation classes for elements */
-.animate-slide-up {
-    animation: slideUp 0.6s ease-out forwards;
+.nav-menu-btn {
+  font-family: "Manrope", sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 0.5rem 0;
+  position: relative;
 }
 
-@keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.nav-menu-btn::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.animate-fade-in {
-    animation: fadeIn 0.6s ease-out forwards;
+.nav-menu-btn:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
+/* Full Screen Menu */
+.fullscreen-menu {
+  position: fixed;
+  inset: 0;
+  background: #0a0a0a;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem;
 }
 
-/* Stagger delay classes */
-.stagger-1 { animation-delay: 0.1s; }
-.stagger-2 { animation-delay: 0.2s; }
-.stagger-3 { animation-delay: 0.3s; }
-.stagger-4 { animation-delay: 0.4s; }
-.stagger-5 { animation-delay: 0.5s; }
-.stagger-6 { animation-delay: 0.6s; }
-
-/* Hide scrollbar for carousel */
-.hide-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+.menu-item {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(3rem, 10vw, 8rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+  transition: color 0.3s ease, transform 0.3s ease;
+  cursor: pointer;
 }
 
-.hide-scrollbar::-webkit-scrollbar {
-    display: none;
+.menu-item:hover {
+  color: #fff;
+  transform: translateX(20px);
 }
 
-/* Image zoom on hover */
-.image-zoom {
-    @apply overflow-hidden;
+/* Scroll Progress */
+.scroll-progress {
+  position: fixed;
+  right: 3rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
-.image-zoom img {
-    @apply transition-transform duration-500 ease-out;
+.scroll-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: transform 0.3s ease, background 0.3s ease;
 }
 
-.image-zoom:hover img {
-    transform: scale(1.05);
+.scroll-dot.active {
+  background: #fff;
+  transform: scale(1.5);
 }
 
-/* Glass morphism effect */
-.glass {
-    background: rgba(255, 255, 255, 0.8);
-    backdrop-filter: blur(24px);
+.scroll-dot:hover {
+  background: rgba(255, 255, 255, 0.5);
 }
 
-/* Marquee animation */
-@keyframes marquee {
-    0% {
-        transform: translateX(0%);
-    }
-    100% {
-        transform: translateX(-50%);
-    }
+/* Contact Section */
+.contact-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  font-weight: 400;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.5);
 }
 
-.animate-marquee {
-    animation: marquee 30s linear infinite;
+.contact-link {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(2rem, 6vw, 6rem);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-decoration: none;
+  position: relative;
+  display: inline-block;
 }
 
-/* Gallery item hover effect */
+.contact-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.contact-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Horizontal Scroll Gallery */
+.gallery-track {
+  display: flex;
+  gap: 2rem;
+  padding: 0 10vw;
+}
+
 .gallery-item {
-    @apply relative overflow-hidden;
+  flex-shrink: 0;
+  width: 40vw;
+  height: 60vh;
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Section Divider */
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255, 255, 255, 0.2), transparent);
+  margin: 4rem 0;
+}
+
+/* Marquee */
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee-content {
+  display: inline-flex;
+  animation: marquee 30s linear infinite;
+}
+
+.marquee-content span {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(4rem, 12vw, 15rem);
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.15);
+  padding: 0 2rem;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Footer */
+.footer-minimal {
+  padding: 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-text {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .nav-minimal {
+    padding: 1.5rem;
+  }
+  
+  .scroll-progress {
+    right: 1rem;
+  }
+  
+  .gallery-item {
+    width: 80vw;
+  }
+  
+  .footer-minimal {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
 }
