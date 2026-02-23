@@ -1,47 +1,77 @@
 import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { CartProvider } from "./context/CartContext";
-import Layout from "./components/layout/Layout";
-
-// Pages
-import HomePage from "./pages/HomePage";
-import ShopPage from "./pages/ShopPage";
-import CategoryPage from "./pages/CategoryPage";
-import ProductDetailPage from "./pages/ProductDetailPage";
-import CartPage from "./pages/CartPage";
-import WishlistPage from "./pages/WishlistPage";
-import AboutPage from "./pages/AboutPage";
-import ContactPage from "./pages/ContactPage";
-import FAQPage from "./pages/FAQPage";
-import SizeGuidePage from "./pages/SizeGuidePage";
-import LookbookPage from "./pages/LookbookPage";
-import BlogPage from "./pages/BlogPage";
-import AccountPage from "./pages/AccountPage";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import Navigation from "./components/Navigation";
+import FullscreenMenu from "./components/FullscreenMenu";
+import ScrollProgress from "./components/ScrollProgress";
+import HeroSection from "./sections/HeroSection";
+import ManifestoSection from "./sections/ManifestoSection";
+import CollectionSection from "./sections/CollectionSection";
+import LookbookSection from "./sections/LookbookSection";
+import ContactSection from "./sections/ContactSection";
+import Loader from "./components/Loader";
 
 function App() {
+  const [isLoading, setIsLoading] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [currentSection, setCurrentSection] = useState(0);
+
+  const sections = ["hero", "manifesto", "collection", "lookbook", "contact"];
+
+  useEffect(() => {
+    // Simulate loading
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 2500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const scrollToSection = (index) => {
+    const element = document.getElementById(sections[index]);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+    setMenuOpen(false);
+  };
+
   return (
-    <CartProvider>
-      <BrowserRouter>
-        <Layout>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/shop" element={<ShopPage />} />
-            <Route path="/category/:slug" element={<CategoryPage />} />
-            <Route path="/product/:id" element={<ProductDetailPage />} />
-            <Route path="/cart" element={<CartPage />} />
-            <Route path="/wishlist" element={<WishlistPage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="/faq" element={<FAQPage />} />
-            <Route path="/size-guide" element={<SizeGuidePage />} />
-            <Route path="/lookbook" element={<LookbookPage />} />
-            <Route path="/blog" element={<BlogPage />} />
-            <Route path="/blog/:id" element={<BlogPage />} />
-            <Route path="/account" element={<AccountPage />} />
-          </Routes>
-        </Layout>
-      </BrowserRouter>
-    </CartProvider>
+    <div className="relative bg-[#0a0a0a] text-white min-h-screen noise-overlay">
+      <AnimatePresence mode="wait">
+        {isLoading && <Loader key="loader" />}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {menuOpen && (
+          <FullscreenMenu
+            sections={sections}
+            onNavigate={scrollToSection}
+            onClose={() => setMenuOpen(false)}
+          />
+        )}
+      </AnimatePresence>
+
+      <Navigation onMenuClick={() => setMenuOpen(true)} />
+      
+      <ScrollProgress
+        sections={sections}
+        currentSection={currentSection}
+        onDotClick={scrollToSection}
+      />
+
+      <main>
+        <HeroSection onSectionVisible={() => setCurrentSection(0)} />
+        <ManifestoSection onSectionVisible={() => setCurrentSection(1)} />
+        <CollectionSection onSectionVisible={() => setCurrentSection(2)} />
+        <LookbookSection onSectionVisible={() => setCurrentSection(3)} />
+        <ContactSection onSectionVisible={() => setCurrentSection(4)} />
+      </main>
+
+      {/* Footer */}
+      <footer className="footer-minimal">
+        <span className="footer-text">© 2026 UA WORLDWIDE</span>
+        <span className="footer-text">CRAFTED WITH INTENTION</span>
+      </footer>
+    </div>
   );
 }
 
