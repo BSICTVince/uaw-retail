@@ -1,34 +1,178 @@
-.App-logo {
-    height: 40vmin;
-    pointer-events: none;
+/* UA Worldwide Custom Styles */
+
+/* Hero carousel navigation arrows */
+.carousel-nav-btn {
+    @apply bg-black text-white w-12 h-12 flex items-center justify-center 
+           transition-all duration-300 hover:bg-white hover:text-black border-2 border-black;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-    .App-logo {
-        animation: App-logo-spin infinite 20s linear;
-    }
+/* Product card hover effects */
+.product-card {
+    @apply group relative overflow-hidden bg-white transition-all duration-300;
 }
 
-.App-header {
-    background-color: #0f0f10;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    font-size: calc(10px + 2vmin);
-    color: white;
+.product-card:hover .product-image {
+    transform: scale(1.05);
 }
 
-.App-link {
-    color: #61dafb;
+.product-card .product-image {
+    @apply transition-transform duration-500 ease-out;
 }
 
-@keyframes App-logo-spin {
+/* Category link styles */
+.category-link {
+    @apply relative py-2 text-lg font-semibold uppercase tracking-wider text-black/70 
+           transition-all duration-300 hover:text-black hover:pl-4;
+}
+
+.category-link::before {
+    content: '';
+    @apply absolute left-0 top-1/2 -translate-y-1/2 w-0 h-[2px] bg-black 
+           transition-all duration-300;
+}
+
+.category-link:hover::before {
+    @apply w-3;
+}
+
+.category-link.active {
+    @apply text-black pl-4;
+}
+
+.category-link.active::before {
+    @apply w-3;
+}
+
+/* Button styles */
+.btn-primary {
+    @apply bg-black text-white border-2 border-black rounded-none uppercase font-bold 
+           tracking-wider transition-all duration-300 px-8 py-3 
+           hover:bg-white hover:text-black;
+}
+
+.btn-secondary {
+    @apply bg-transparent text-black border-2 border-black rounded-none uppercase font-bold 
+           tracking-wider hover:bg-black hover:text-white transition-all duration-300 px-8 py-3;
+}
+
+.btn-link {
+    @apply text-black underline-offset-4 hover:underline uppercase tracking-widest text-sm font-semibold;
+}
+
+/* Input styles */
+.input-field {
+    @apply border-2 border-black/10 rounded-none bg-transparent px-4 py-3 
+           focus:border-black transition-colors font-medium placeholder:text-muted-foreground/50
+           outline-none;
+}
+
+/* Section heading */
+.section-heading {
+    @apply text-4xl md:text-6xl font-bold uppercase tracking-tight;
+    font-family: "Anton", sans-serif;
+}
+
+/* Sold out badge */
+.sold-out-badge {
+    @apply absolute top-4 left-4 bg-black text-white text-xs font-bold uppercase 
+           tracking-wider px-3 py-1;
+}
+
+/* Mobile menu */
+.mobile-menu-link {
+    @apply text-2xl font-bold uppercase tracking-wider text-black 
+           transition-all duration-300 hover:pl-4;
+}
+
+/* Animation classes for elements */
+.animate-slide-up {
+    animation: slideUp 0.6s ease-out forwards;
+}
+
+@keyframes slideUp {
     from {
-        transform: rotate(0deg);
+        opacity: 0;
+        transform: translateY(30px);
     }
     to {
-        transform: rotate(360deg);
+        opacity: 1;
+        transform: translateY(0);
     }
+}
+
+.animate-fade-in {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Stagger delay classes */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
+
+/* Hide scrollbar for carousel */
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+/* Image zoom on hover */
+.image-zoom {
+    @apply overflow-hidden;
+}
+
+.image-zoom img {
+    @apply transition-transform duration-500 ease-out;
+}
+
+.image-zoom:hover img {
+    @apply scale-105;
+}
+
+/* Glass morphism effect */
+.glass {
+    @apply bg-white/80 backdrop-blur-xl;
+}
+
+/* Marquee animation */
+@keyframes marquee {
+    0% {
+        transform: translateX(0%);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.animate-marquee {
+    animation: marquee 30s linear infinite;
+}
+
+/* Grid gallery hover effect */
+.gallery-item {
+    @apply relative overflow-hidden;
+}
+
+.gallery-item::after {
+    content: '';
+    @apply absolute inset-0 bg-black/0 transition-all duration-300;
+}
+
+.gallery-item:hover::after {
+    @apply bg-black/20;
 }
