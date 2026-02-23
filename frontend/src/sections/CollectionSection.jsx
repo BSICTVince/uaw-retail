@@ -151,8 +151,8 @@ const CollectionSection = ({ onSectionVisible }) => {
         viewport={{ once: true }}
         transition={{ duration: 0.8 }}
       >
-        <a
-          href="#"
+        <Link
+          to="/shop"
           className="inline-flex items-center gap-4 text-sm tracking-[0.2em] uppercase text-white/60 hover:text-white transition-colors group"
           data-testid="view-all-collection"
         >
@@ -165,7 +165,7 @@ const CollectionSection = ({ onSectionVisible }) => {
           >
             →
           </motion.span>
-        </a>
+        </Link>
       </motion.div>
     </section>
   );
