@@ -1,0 +1,174 @@
+{
+  "project_name": "UA_Worldwide_Clone",
+  "design_philosophy": {
+    "identity": "The Anti-AI Designer",
+    "core_principles": [
+      "Fusion over Imitation: Mix Streetwear Brutalism with Swiss Precision.",
+      "Emotion First: The UI must feel 'hyped' and 'exclusive'.",
+      "Content is King: Products are the heroes; the UI is the stage.",
+      "Negative Space: Use it aggressively to create a luxury feel.",
+      "Contrast: High contrast (Black/White) for that bold streetwear look."
+    ],
+    "anti_patterns": [
+      "Purple/Teal gradients (Use Monochrome + Electric Blue/Red instead).",
+      "Center-everything layouts (Use asymmetry).",
+      "Generic 'Inter' everywhere (Use Anton/Bebas for Headings).",
+      "Soft, floaty animations (Use snappy, ease-out-expo motions)."
+    ]
+  },
+  "typography": {
+    "font_family": {
+      "headings": "\"Anton\", sans-serif",
+      "body": "\"Manrope\", sans-serif",
+      "mono": "\"JetBrains Mono\", monospace"
+    },
+    "scale": {
+      "h1": "text-6xl md:text-8xl font-black uppercase tracking-tighter leading-[0.9]",
+      "h2": "text-4xl md:text-6xl font-bold uppercase tracking-tight",
+      "h3": "text-2xl md:text-4xl font-bold uppercase",
+      "body_lg": "text-lg md:text-xl font-medium tracking-wide",
+      "body": "text-base font-normal tracking-normal",
+      "caption": "text-xs font-mono uppercase tracking-widest text-muted-foreground"
+    },
+    "imports": [
+      "@import url('https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');"
+    ]
+  },
+  "colors": {
+    "theme": "light",
+    "palette": {
+      "background": "#ffffff",
+      "foreground": "#0a0a0a",
+      "primary": "#000000",
+      "primary_foreground": "#ffffff",
+      "secondary": "#f4f4f5",
+      "secondary_foreground": "#18181b",
+      "muted": "#f4f4f5",
+      "muted_foreground": "#71717a",
+      "accent": "#000000",
+      "accent_foreground": "#ffffff",
+      "border": "#e4e4e7",
+      "destructive": "#ef4444",
+      "street_accent": "#2563eb"
+    },
+    "gradients": {
+      "subtle_fade": "linear-gradient(to right, rgba(255,255,255,0), #ffffff)",
+      "dark_overlay": "linear-gradient(to top, rgba(0,0,0,0.8), transparent)"
+    }
+  },
+  "layout_strategy": {
+    "grid_system": "Bento Grid Mode A (Asymmetric)",
+    "spacing": {
+      "container_padding": "p-4 md:p-8 lg:p-12",
+      "section_gap": "gap-8 md:gap-12",
+      "element_gap": "gap-4"
+    },
+    "sidebar_navigation": {
+      "width": "w-full md:w-64 lg:w-80",
+      "position": "fixed left-0 top-0 h-full z-50",
+      "background": "bg-white/90 backdrop-blur-xl border-r border-border/50",
+      "animation": "Slide in from left (x: -100% -> 0%)"
+    },
+    "main_content": {
+      "margin": "md:ml-64 lg:ml-80",
+      "width": "w-full md:w-[calc(100%-16rem)] lg:w-[calc(100%-20rem)]",
+      "animation": "Fade in with slight scale up"
+    },
+    "hero_carousel": {
+      "height": "h-[80vh] md:h-screen",
+      "animation": "Slide in from right (x: 100% -> 0%)"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-black text-white hover:bg-white hover:text-black border-2 border-black rounded-none uppercase font-bold tracking-wider transition-all duration-300 px-8 py-3",
+      "secondary": "bg-transparent text-black border-2 border-black rounded-none uppercase font-bold tracking-wider hover:bg-black hover:text-white transition-all duration-300 px-8 py-3",
+      "link": "text-black underline-offset-4 hover:underline uppercase tracking-widest text-sm font-semibold"
+    },
+    "cards": {
+      "product": {
+        "container": "group relative overflow-hidden bg-white",
+        "image": "aspect-[3/4] object-cover w-full transition-transform duration-500 group-hover:scale-105",
+        "info": "mt-4 flex flex-col items-start gap-1",
+        "title": "font-bold uppercase tracking-tight text-lg",
+        "price": "font-mono text-sm text-muted-foreground"
+      }
+    },
+    "inputs": {
+      "default": "border-2 border-black/10 rounded-none bg-transparent px-4 py-2 focus:border-black transition-colors font-medium placeholder:text-muted-foreground/50"
+    }
+  },
+  "motion": {
+    "library": "framer-motion",
+    "defaults": {
+      "duration": 0.6,
+      "ease": [0.22, 1, 0.36, 1],
+      "stagger": 0.1
+    },
+    "animations": {
+      "sidebar_entrance": {
+        "initial": { "x": "-100%" },
+        "animate": { "x": "0%" },
+        "transition": { "duration": 0.8, "ease": [0.22, 1, 0.36, 1] }
+      },
+      "carousel_entrance": {
+        "initial": { "x": "100%", "opacity": 0 },
+        "animate": { "x": "0%", "opacity": 1 },
+        "transition": { "duration": 0.8, "delay": 0.2, "ease": [0.22, 1, 0.36, 1] }
+      },
+      "product_fade_up": {
+        "initial": { "y": 20, "opacity": 0 },
+        "whileInView": { "y": 0, "opacity": 1 },
+        "viewport": { "once": true }
+      }
+    }
+  },
+  "image_urls": {
+    "hero_carousel": [
+      {
+        "url": "https://images.pexels.com/photos/15759696/pexels-photo-15759696.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Streetwear Model White Hoodie",
+        "category": "hero"
+      },
+      {
+        "url": "https://images.pexels.com/photos/15759705/pexels-photo-15759705.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "alt": "Urban Fashion Black Hoodie",
+        "category": "hero"
+      }
+    ],
+    "categories": {
+      "Hoodies": "https://images.pexels.com/photos/15759705/pexels-photo-15759705.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "T-Shirts": "https://images.pexels.com/photos/8217299/pexels-photo-8217299.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "Pants": "https://images.pexels.com/photos/13769337/pexels-photo-13769337.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "Joggers": "https://images.pexels.com/photos/14609477/pexels-photo-14609477.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "Sneakers": "https://images.pexels.com/photos/6050910/pexels-photo-6050910.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "Caps": "https://images.pexels.com/photos/21820211/pexels-photo-21820211.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "Accessories": "https://images.pexels.com/photos/16109261/pexels-photo-16109261.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    },
+    "lookbook": [
+      "https://images.pexels.com/photos/15759696/pexels-photo-15759696.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "https://images.pexels.com/photos/9558712/pexels-photo-9558712.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "https://images.pexels.com/photos/13769337/pexels-photo-13769337.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+    ]
+  },
+  "instructions_to_main_agent": [
+    "INSTALL: `npm install framer-motion` immediately. This is CRITICAL for the sidebar/carousel animations.",
+    "SETUP: Add the Google Fonts import to `src/index.css` at the very top.",
+    "LAYOUT: Create a `Layout.js` component that handles the Sidebar (Left) and Main Content (Right) structure.",
+    "SIDEBAR: Must be fixed on the left (w-64 or w-80). It should animate in from `x: -100%` on first load.",
+    "HERO: The Hero Carousel must be on the right side (Main Content). It should animate in from `x: 100%` on load.",
+    "NAVIGATION: The sidebar contains the Logo (top), Navigation Links (middle), and Footer Links (bottom).",
+    "THEME: Force Light Mode. Ensure no dark mode classes override the white background aesthetic.",
+    "INTERACTIVITY: Add `data-testid` to all clickable elements (buttons, links, product cards).",
+    "COMPONENTS: Use `shadcn/ui` for complex interactive elements (like Sheets or Dialogs) but style them with the custom classes defined above.",
+    "IMAGES: Use the provided URLs. Do NOT use placeholders."
+  ],
+  "universal_guidelines": [
+    "Do not use generic centered layouts.",
+    "Use 2-3x more spacing than typical designs.",
+    "Every interaction needs micro-animations.",
+    "Use 'Anton' font for all headings (h1-h3) and 'Manrope' for body.",
+    "Buttons must be sharp (rounded-none) and uppercase.",
+    "Images should have a slight zoom effect on hover."
+  ]
+}
