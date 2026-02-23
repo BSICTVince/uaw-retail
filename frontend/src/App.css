@@ -8,62 +8,75 @@
 
 /* Product card hover effects */
 .product-card {
-    @apply group relative overflow-hidden bg-white transition-all duration-300;
-}
-
-.product-card:hover .product-image {
-    transform: scale(1.05);
-}
-
-.product-card .product-image {
-    @apply transition-transform duration-500 ease-out;
+    @apply relative overflow-hidden bg-white transition-all duration-300;
 }
 
 /* Category link styles */
 .category-link {
-    @apply relative py-2 text-lg font-semibold uppercase tracking-wider text-black/70 
-           transition-all duration-300 hover:text-black hover:pl-4;
+    @apply relative py-2 text-lg font-semibold uppercase tracking-wider transition-all duration-300;
+    color: rgba(0, 0, 0, 0.7);
+}
+
+.category-link:hover {
+    @apply text-black;
+    padding-left: 1rem;
 }
 
 .category-link::before {
     content: '';
-    @apply absolute left-0 top-1/2 -translate-y-1/2 w-0 h-[2px] bg-black 
-           transition-all duration-300;
+    @apply absolute left-0 top-1/2 -translate-y-1/2 h-[2px] bg-black transition-all duration-300;
+    width: 0;
 }
 
 .category-link:hover::before {
-    @apply w-3;
+    width: 0.75rem;
 }
 
 .category-link.active {
-    @apply text-black pl-4;
+    @apply text-black;
+    padding-left: 1rem;
 }
 
 .category-link.active::before {
-    @apply w-3;
+    width: 0.75rem;
 }
 
 /* Button styles */
 .btn-primary {
-    @apply bg-black text-white border-2 border-black rounded-none uppercase font-bold 
+    @apply bg-black text-white border-2 border-black uppercase font-bold 
            tracking-wider transition-all duration-300 px-8 py-3 
            hover:bg-white hover:text-black;
+    border-radius: 0;
 }
 
 .btn-secondary {
-    @apply bg-transparent text-black border-2 border-black rounded-none uppercase font-bold 
+    @apply bg-transparent text-black border-2 border-black uppercase font-bold 
            tracking-wider hover:bg-black hover:text-white transition-all duration-300 px-8 py-3;
+    border-radius: 0;
 }
 
 .btn-link {
-    @apply text-black underline-offset-4 hover:underline uppercase tracking-widest text-sm font-semibold;
+    @apply text-black uppercase tracking-widest text-sm font-semibold;
+    text-underline-offset: 4px;
+}
+
+.btn-link:hover {
+    @apply underline;
 }
 
 /* Input styles */
 .input-field {
-    @apply border-2 border-black/10 rounded-none bg-transparent px-4 py-3 
-           focus:border-black transition-colors font-medium placeholder:text-muted-foreground/50
-           outline-none;
+    @apply border-2 bg-transparent px-4 py-3 transition-colors font-medium outline-none;
+    border-color: rgba(0, 0, 0, 0.1);
+    border-radius: 0;
+}
+
+.input-field::placeholder {
+    color: rgba(0, 0, 0, 0.3);
+}
+
+.input-field:focus {
+    @apply border-black;
 }
 
 /* Section heading */
@@ -81,7 +94,11 @@
 /* Mobile menu */
 .mobile-menu-link {
     @apply text-2xl font-bold uppercase tracking-wider text-black 
-           transition-all duration-300 hover:pl-4;
+           transition-all duration-300;
+}
+
+.mobile-menu-link:hover {
+    padding-left: 1rem;
 }
 
 /* Animation classes for elements */
@@ -141,12 +158,13 @@
 }
 
 .image-zoom:hover img {
-    @apply scale-105;
+    transform: scale(1.05);
 }
 
 /* Glass morphism effect */
 .glass {
-    @apply bg-white/80 backdrop-blur-xl;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(24px);
 }
 
 /* Marquee animation */
@@ -163,16 +181,7 @@
     animation: marquee 30s linear infinite;
 }
 
-/* Grid gallery hover effect */
+/* Gallery item hover effect */
 .gallery-item {
     @apply relative overflow-hidden;
-}
-
-.gallery-item::after {
-    content: '';
-    @apply absolute inset-0 bg-black/0 transition-all duration-300;
-}
-
-.gallery-item:hover::after {
-    @apply bg-black/20;
 }
