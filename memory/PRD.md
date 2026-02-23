@@ -1,109 +1,117 @@
-# UA Worldwide - Modern Apparel Ecommerce Layout
+# UA Worldwide - Immersive Storytelling Website
 
 ## Original Problem Statement
-Create a modern website layout for an apparel/streetwear ecommerce site inspired by uaworldwide.com with:
-- Navigation banner with logos
-- Categories sidebar that fades in from left
-- Product carousel that fades in from right on the right side
-- Modern buttons and bold animations
-- "View More" button redirecting to category pages
-- Frontend only (no backend integration)
+Create a concept-driven website focused on immersive storytelling through motion design and spatial composition. The project combines strong visual direction, smooth transitions, and layered sections to communicate a premium apparel and design-focused brand. Motion, layout, and pacing carry the narrative without heavy 3D elements.
 
 ## User Choices
-- **Theme**: Light theme with dark accents
-- **Brand**: UA Worldwide
-- **Categories**: Hoodies, T-Shirts, Joggers, Pants, Caps, Sneakers, Accessories
-- **Pages**: Full set (Home, Shop, Category, Product Detail, Cart, Wishlist, About, Contact, FAQ, Size Guide, Lookbook, Blog, Account)
-- **Animations**: Bold & dynamic (framer-motion)
+- **Scroll Experience**: Hybrid (snap + fluid parallax)
+- **Hero Style**: Cinematic with text reveal + layered typography
+- **Navigation**: Minimal (hidden until triggered) + persistent subtle
+- **Content Flow**: Hero → Manifesto → Collection → Lookbook → Contact
+- **Motion Priority**: Both text animations and image transitions equally weighted
+- **Theme**: Dark cinematic aesthetic
 
 ## Target Audience
-- Streetwear enthusiasts
-- Young adults 18-35
-- Fashion-forward consumers
+- Design-conscious consumers
+- Streetwear/fashion enthusiasts
+- Users who appreciate premium digital experiences
 
 ## Core Requirements
-1. Asymmetric split layout (sidebar left, content right)
-2. Bold animations on page/section load
-3. High-contrast light mode (white bg, black typography)
-4. Sharp-edged buttons (rounded-none)
-5. Anton font for headings, Manrope for body
+1. Immersive storytelling through motion
+2. Spatial composition with layered sections
+3. Smooth transitions between sections
+4. Premium apparel brand feel
+5. No heavy 3D - motion and pacing carry narrative
 
 ## What's Been Implemented (Jan 2026)
 
-### Layout & Navigation
-- ✅ Fixed sidebar with category navigation (fade-in from left)
-- ✅ Header with search, wishlist, cart, account icons
-- ✅ Mobile responsive with hamburger menu
-- ✅ Footer with newsletter signup and links
+### Loading Experience
+- ✅ Animated loader with progress bar (0-100%)
+- ✅ Brand reveal with staggered animation
 
-### Pages (13 Total)
-- ✅ Home - Hero carousel, featured products, category banners
-- ✅ Shop - All products with filters and sorting
-- ✅ Category - Dynamic category pages with hero banner
-- ✅ Product Detail - Size/color selection, add to cart, wishlist
-- ✅ Cart - Items list, quantity adjustment, order summary
-- ✅ Wishlist - Saved items with quick-add functionality
-- ✅ About - Brand story and values
-- ✅ Contact - Contact form and business info
-- ✅ FAQ - Searchable accordion FAQ
-- ✅ Size Guide - Size charts for tops and pants
-- ✅ Lookbook - Masonry-style image gallery
-- ✅ Blog - Journal articles with newsletter CTA
-- ✅ Account - User account placeholder
+### Hero Section
+- ✅ Full-screen cinematic hero with parallax background
+- ✅ Large animated typography ("URBAN AUTHENTIC")
+- ✅ Letter-by-letter text reveal animation
+- ✅ Scroll indicator with animated line
 
-### Features
-- ✅ Hero carousel with auto-slide and navigation
-- ✅ Product cards with hover effects and wishlist toggle
-- ✅ Cart state management (React Context + localStorage)
-- ✅ Wishlist state management (React Context + localStorage)
-- ✅ Category filtering on shop page
-- ✅ Price and name sorting
-- ✅ Free shipping calculation (over $100)
-- ✅ Product thumbnails gallery
+### Manifesto Section
+- ✅ Serif typography (Cormorant Garamond) for elegance
+- ✅ Word-by-word reveal animation
+- ✅ Highlighted/italic words for emphasis
+- ✅ Animated divider line
 
-### Animations (framer-motion)
-- ✅ Sidebar slides in from left on load
-- ✅ Carousel slides in from right on load
-- ✅ Product cards fade-up on scroll into view
-- ✅ Page transitions and section reveals
-- ✅ Mobile menu slide animation
+### Collection Section
+- ✅ Massive title with outline/fill text effect ("NEW DROP")
+- ✅ Horizontal marquee with brand words
+- ✅ Product cards with hover effects (3 items)
+- ✅ Large background numbers (01, 02, 03)
+- ✅ "View Full Collection" CTA
+
+### Lookbook Section
+- ✅ Asymmetric grid layout (5 images)
+- ✅ Parallax scrolling on images
+- ✅ Image hover zoom effects
+- ✅ Large background text ("AUTHENTIC")
+
+### Contact Section
+- ✅ Large email link with hover underline animation
+- ✅ Grid layout (Location, Social, Newsletter)
+- ✅ Newsletter signup form
+- ✅ Background watermark text
+
+### Navigation & UI
+- ✅ Minimal header (logo + menu)
+- ✅ Fullscreen menu with animated items
+- ✅ Scroll progress dots (desktop only)
+- ✅ Minimal footer
+
+### Animations (Framer Motion)
+- ✅ Parallax scroll effects (useTransform)
+- ✅ Text reveal animations
+- ✅ Staggered entrance animations
+- ✅ Image scale on scroll
+- ✅ Smooth page transitions
 
 ## Tech Stack
 - React 19
-- React Router DOM 7
 - Framer Motion 12
 - Tailwind CSS 3
 - Lucide React icons
-- No backend (static data)
+- Anton, Manrope, Cormorant Garamond fonts
+
+## Typography System
+- **Display**: Anton (hero titles, large text)
+- **Body**: Manrope (navigation, small text)
+- **Serif**: Cormorant Garamond (manifesto, elegant text)
 
 ## Prioritized Backlog
 
 ### P0 - Critical (Done)
-- [x] Core layout with sidebar and carousel
-- [x] All navigation pages
-- [x] Cart and wishlist functionality
-- [x] Mobile responsiveness
+- [x] Immersive hero with animations
+- [x] Section navigation flow
+- [x] Motion design implementation
+- [x] Responsive design
 
 ### P1 - High Priority
-- [ ] Search functionality (currently UI only)
-- [ ] User authentication
-- [ ] Backend API integration
+- [ ] Product detail pages with transition animations
+- [ ] Shop functionality with add to cart
+- [ ] Page routing with smooth transitions
 
 ### P2 - Medium Priority
-- [ ] Product filtering by price range
-- [ ] Product reviews and ratings
-- [ ] Recently viewed products
-- [ ] Size recommendation feature
+- [ ] Video backgrounds in hero
+- [ ] Sound design/audio integration
+- [ ] Cursor following effects
+- [ ] More elaborate scroll-triggered reveals
 
 ### P3 - Nice to Have
-- [ ] Checkout flow
-- [ ] Payment integration
-- [ ] Order history
-- [ ] Email notifications
-- [ ] Social sharing
+- [ ] WebGL effects for premium feel
+- [ ] Custom cursor
+- [ ] Micro-interactions on all elements
+- [ ] Dark/light mode toggle
 
 ## Next Action Items
-1. Implement search functionality
-2. Add backend API for products
-3. User authentication flow
-4. Checkout and payment integration
+1. Add page routing for full site navigation
+2. Implement product detail pages with animations
+3. Add shop/cart functionality
+4. Video hero option
