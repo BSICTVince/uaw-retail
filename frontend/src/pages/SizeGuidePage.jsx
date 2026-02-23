@@ -23,21 +23,26 @@ const SizeGuidePage = () => {
     <div className="min-h-screen" data-testid="size-guide-page">
       {/* Header */}
       <motion.div
-        className="p-8 md:p-12 lg:p-16 pb-0"
+        className="px-8 md:px-16 pt-8 pb-12"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <span className="text-xs font-mono uppercase tracking-widest text-black/40 mb-2 block">
+        <span className="text-xs font-mono uppercase tracking-widest text-white/40 mb-2 block">
           Fit Guide
         </span>
-        <h1 className="section-heading">Size Guide</h1>
-        <p className="text-black/60 max-w-lg mt-4">
+        <h1 
+          className="text-5xl md:text-7xl font-bold uppercase tracking-tight"
+          style={{ fontFamily: 'Anton, sans-serif' }}
+        >
+          Size <span className="text-white/30">Guide</span>
+        </h1>
+        <p className="text-white/60 max-w-lg mt-4 font-serif italic">
           Find your perfect fit with our comprehensive size guide. All measurements are in inches.
         </p>
       </motion.div>
 
-      <div className="p-8 md:p-12 lg:p-16">
+      <div className="px-8 md:px-16 pb-20">
         <div className="max-w-4xl">
           {/* How to Measure */}
           <motion.section
@@ -46,25 +51,28 @@ const SizeGuidePage = () => {
             transition={{ delay: 0.2 }}
             className="mb-16"
           >
-            <h2 className="text-2xl font-bold uppercase tracking-tight mb-6" style={{ fontFamily: 'Anton, sans-serif' }}>
+            <h2 
+              className="text-2xl font-bold uppercase tracking-tight mb-6"
+              style={{ fontFamily: 'Anton, sans-serif' }}
+            >
               How to Measure
             </h2>
             <div className="grid md:grid-cols-3 gap-8">
               <div>
                 <h3 className="font-bold uppercase tracking-wider mb-2">Chest</h3>
-                <p className="text-black/60 text-sm">
+                <p className="text-white/60 text-sm">
                   Measure around the fullest part of your chest, keeping the tape horizontal.
                 </p>
               </div>
               <div>
                 <h3 className="font-bold uppercase tracking-wider mb-2">Waist</h3>
-                <p className="text-black/60 text-sm">
+                <p className="text-white/60 text-sm">
                   Measure around your natural waistline, keeping the tape comfortably loose.
                 </p>
               </div>
               <div>
                 <h3 className="font-bold uppercase tracking-wider mb-2">Hips</h3>
-                <p className="text-black/60 text-sm">
+                <p className="text-white/60 text-sm">
                   Measure around the fullest part of your hips and buttocks.
                 </p>
               </div>
@@ -78,13 +86,16 @@ const SizeGuidePage = () => {
             transition={{ delay: 0.3 }}
             className="mb-16"
           >
-            <h2 className="text-2xl font-bold uppercase tracking-tight mb-6" style={{ fontFamily: 'Anton, sans-serif' }}>
+            <h2 
+              className="text-2xl font-bold uppercase tracking-tight mb-6"
+              style={{ fontFamily: 'Anton, sans-serif' }}
+            >
               Tops & Hoodies
             </h2>
             <div className="overflow-x-auto">
               <table className="w-full border-collapse">
                 <thead>
-                  <tr className="bg-black text-white">
+                  <tr className="bg-white text-black">
                     <th className="py-4 px-6 text-left text-xs font-bold uppercase tracking-wider">Size</th>
                     <th className="py-4 px-6 text-left text-xs font-bold uppercase tracking-wider">Chest (in)</th>
                     <th className="py-4 px-6 text-left text-xs font-bold uppercase tracking-wider">Waist (in)</th>
@@ -93,11 +104,11 @@ const SizeGuidePage = () => {
                 </thead>
                 <tbody>
                   {sizeChart.map((row, index) => (
-                    <tr key={row.size} className={index % 2 === 0 ? 'bg-[#f8f8f8]' : 'bg-white'}>
+                    <tr key={row.size} className={index % 2 === 0 ? 'bg-white/5' : 'bg-transparent'}>
                       <td className="py-4 px-6 font-bold">{row.size}</td>
-                      <td className="py-4 px-6 font-mono text-black/60">{row.chest}</td>
-                      <td className="py-4 px-6 font-mono text-black/60">{row.waist}</td>
-                      <td className="py-4 px-6 font-mono text-black/60">{row.hips}</td>
+                      <td className="py-4 px-6 font-mono text-white/60">{row.chest}</td>
+                      <td className="py-4 px-6 font-mono text-white/60">{row.waist}</td>
+                      <td className="py-4 px-6 font-mono text-white/60">{row.hips}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -112,13 +123,16 @@ const SizeGuidePage = () => {
             transition={{ delay: 0.4 }}
             className="mb-16"
           >
-            <h2 className="text-2xl font-bold uppercase tracking-tight mb-6" style={{ fontFamily: 'Anton, sans-serif' }}>
+            <h2 
+              className="text-2xl font-bold uppercase tracking-tight mb-6"
+              style={{ fontFamily: 'Anton, sans-serif' }}
+            >
               Pants & Joggers
             </h2>
             <div className="overflow-x-auto">
               <table className="w-full border-collapse">
                 <thead>
-                  <tr className="bg-black text-white">
+                  <tr className="bg-white text-black">
                     <th className="py-4 px-6 text-left text-xs font-bold uppercase tracking-wider">Size</th>
                     <th className="py-4 px-6 text-left text-xs font-bold uppercase tracking-wider">Waist (in)</th>
                     <th className="py-4 px-6 text-left text-xs font-bold uppercase tracking-wider">Inseam (in)</th>
@@ -126,10 +140,10 @@ const SizeGuidePage = () => {
                 </thead>
                 <tbody>
                   {pantsChart.map((row, index) => (
-                    <tr key={row.size} className={index % 2 === 0 ? 'bg-[#f8f8f8]' : 'bg-white'}>
+                    <tr key={row.size} className={index % 2 === 0 ? 'bg-white/5' : 'bg-transparent'}>
                       <td className="py-4 px-6 font-bold">{row.size}</td>
-                      <td className="py-4 px-6 font-mono text-black/60">{row.waist}</td>
-                      <td className="py-4 px-6 font-mono text-black/60">{row.inseam}</td>
+                      <td className="py-4 px-6 font-mono text-white/60">{row.waist}</td>
+                      <td className="py-4 px-6 font-mono text-white/60">{row.inseam}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -142,10 +156,10 @@ const SizeGuidePage = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5 }}
-            className="p-6 bg-[#f8f8f8]"
+            className="p-6 bg-white/5"
           >
             <h3 className="font-bold uppercase tracking-wider mb-2">Note on Fit</h3>
-            <p className="text-black/60">
+            <p className="text-white/60">
               Our garments are designed with a relaxed, oversized fit. If you prefer a more fitted look, we recommend sizing down. For an even more oversized aesthetic, size up.
             </p>
           </motion.div>

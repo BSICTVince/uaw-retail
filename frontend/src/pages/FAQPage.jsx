@@ -54,23 +54,6 @@ const faqs = [
       },
     ]
   },
-  {
-    category: 'Account & Payment',
-    questions: [
-      {
-        q: 'What payment methods do you accept?',
-        a: 'We accept all major credit cards (Visa, MasterCard, Amex), PayPal, and Apple Pay.'
-      },
-      {
-        q: 'Is my payment information secure?',
-        a: 'Absolutely. We use industry-standard SSL encryption to protect all transactions.'
-      },
-      {
-        q: 'Do I need an account to order?',
-        a: 'No, you can checkout as a guest. However, creating an account allows you to track orders and save favorites.'
-      },
-    ]
-  },
 ];
 
 const FAQPage = () => {
@@ -90,35 +73,40 @@ const FAQPage = () => {
     <div className="min-h-screen" data-testid="faq-page">
       {/* Header */}
       <motion.div
-        className="p-8 md:p-12 lg:p-16 pb-0"
+        className="px-8 md:px-16 pt-8 pb-12"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <span className="text-xs font-mono uppercase tracking-widest text-black/40 mb-2 block">
+        <span className="text-xs font-mono uppercase tracking-widest text-white/40 mb-2 block">
           Help Center
         </span>
-        <h1 className="section-heading">FAQ</h1>
-        <p className="text-black/60 max-w-lg mt-4">
+        <h1 
+          className="text-5xl md:text-7xl font-bold uppercase tracking-tight"
+          style={{ fontFamily: 'Anton, sans-serif' }}
+        >
+          F<span className="text-white/30">AQ</span>
+        </h1>
+        <p className="text-white/60 max-w-lg mt-4 font-serif italic">
           Find answers to commonly asked questions about orders, shipping, and more.
         </p>
 
         {/* Search */}
         <div className="relative max-w-md mt-8">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-black/40" />
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
           <input
             type="text"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search questions..."
-            className="input-field w-full pl-12"
+            className="w-full bg-transparent border border-white/20 pl-12 pr-4 py-3 text-white placeholder:text-white/40 focus:border-white/60 outline-none transition-colors"
             data-testid="faq-search"
           />
         </div>
       </motion.div>
 
       {/* FAQ Content */}
-      <div className="p-8 md:p-12 lg:p-16">
+      <div className="px-8 md:px-16 pb-20">
         <div className="max-w-3xl">
           {filteredFaqs.map((category, catIndex) => (
             <motion.div
@@ -128,7 +116,10 @@ const FAQPage = () => {
               transition={{ delay: catIndex * 0.1 }}
               className="mb-12"
             >
-              <h2 className="text-xl font-bold uppercase tracking-tight mb-6" style={{ fontFamily: 'Anton, sans-serif' }}>
+              <h2 
+                className="text-xl font-bold uppercase tracking-tight mb-6"
+                style={{ fontFamily: 'Anton, sans-serif' }}
+              >
                 {category.category}
               </h2>
               
@@ -140,7 +131,7 @@ const FAQPage = () => {
                   return (
                     <div
                       key={faqIndex}
-                      className="border-b border-black/10"
+                      className="border-b border-white/10"
                     >
                       <button
                         onClick={() => setOpenIndex(isOpen ? null : globalIndex)}
@@ -161,7 +152,7 @@ const FAQPage = () => {
                             transition={{ duration: 0.3 }}
                             className="overflow-hidden"
                           >
-                            <p className="pb-4 text-black/60">{faq.a}</p>
+                            <p className="pb-4 text-white/60">{faq.a}</p>
                           </motion.div>
                         )}
                       </AnimatePresence>
@@ -174,7 +165,7 @@ const FAQPage = () => {
 
           {filteredFaqs.length === 0 && (
             <div className="text-center py-12">
-              <p className="text-black/40">No results found for "{searchTerm}"</p>
+              <p className="text-white/40">No results found for "{searchTerm}"</p>
             </div>
           )}
         </div>
