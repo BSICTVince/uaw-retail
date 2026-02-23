@@ -20,7 +20,8 @@ const ScrollProgress = ({ sections, currentSection, onDotClick }) => {
           data-testid={`scroll-dot-${index}`}
         />
       ))}
-    </motion.div>
+      </motion.div>
+    </div>
   );
 };
 
