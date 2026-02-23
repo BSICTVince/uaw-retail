@@ -9,18 +9,25 @@ const WishlistPage = () => {
 
   if (wishlistItems.length === 0) {
     return (
-      <div className="min-h-[70vh] flex flex-col items-center justify-center p-8" data-testid="empty-wishlist">
+      <div className="min-h-[70vh] flex flex-col items-center justify-center px-8" data-testid="empty-wishlist">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           className="text-center"
         >
-          <Heart className="w-16 h-16 mx-auto mb-6 text-black/20" />
-          <h1 className="text-3xl md:text-4xl font-bold uppercase tracking-tight mb-4" style={{ fontFamily: 'Anton, sans-serif' }}>
-            Your Wishlist is Empty
+          <Heart className="w-16 h-16 mx-auto mb-6 text-white/20" />
+          <h1 
+            className="text-3xl md:text-4xl font-bold uppercase tracking-tight mb-4"
+            style={{ fontFamily: 'Anton, sans-serif' }}
+          >
+            Your Wishlist is <span className="text-white/30">Empty</span>
           </h1>
-          <p className="text-black/60 mb-8">Save items you love for later.</p>
-          <Link to="/shop" className="btn-primary inline-block" data-testid="start-shopping">
+          <p className="text-white/60 mb-8">Save items you love for later.</p>
+          <Link 
+            to="/shop" 
+            className="inline-block px-8 py-3 bg-white text-black font-bold uppercase tracking-wider hover:bg-white/90 transition-colors"
+            data-testid="start-shopping"
+          >
             Start Shopping
           </Link>
         </motion.div>
@@ -38,21 +45,26 @@ const WishlistPage = () => {
     <div className="min-h-screen" data-testid="wishlist-page">
       {/* Header */}
       <motion.div
-        className="p-8 md:p-12 lg:p-16 pb-0"
+        className="px-8 md:px-16 pt-8 pb-12"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <span className="text-xs font-mono uppercase tracking-widest text-black/40 mb-2 block">
+        <span className="text-xs font-mono uppercase tracking-widest text-white/40 mb-2 block">
           Saved
         </span>
-        <h1 className="section-heading">Your Wishlist</h1>
-        <p className="text-black/60 mt-4">{wishlistItems.length} items saved</p>
+        <h1 
+          className="text-5xl md:text-7xl font-bold uppercase tracking-tight"
+          style={{ fontFamily: 'Anton, sans-serif' }}
+        >
+          Your <span className="text-white/30">Wishlist</span>
+        </h1>
+        <p className="text-white/60 mt-4">{wishlistItems.length} items saved</p>
       </motion.div>
 
       {/* Items Grid */}
-      <div className="p-8 md:p-12 lg:p-16">
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8">
+      <div className="px-8 md:px-16 pb-16">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8">
           {wishlistItems.map((item, index) => (
             <motion.div
               key={item.id}
@@ -62,15 +74,17 @@ const WishlistPage = () => {
               className="group"
               data-testid={`wishlist-item-${item.id}`}
             >
-              <div className="relative overflow-hidden bg-[#f8f8f8]">
+              <div className="relative overflow-hidden bg-white/5">
                 {item.soldOut && (
-                  <span className="sold-out-badge">Sold Out</span>
+                  <span className="absolute top-4 left-4 z-10 bg-white text-black text-xs font-bold uppercase tracking-wider px-3 py-1">
+                    Sold Out
+                  </span>
                 )}
                 
                 {/* Remove Button */}
                 <button
                   onClick={() => removeFromWishlist(item.id)}
-                  className="absolute top-4 right-4 z-10 p-2 bg-white/80 backdrop-blur-sm text-black hover:bg-black hover:text-white transition-all"
+                  className="absolute top-4 right-4 z-10 p-2 bg-black/50 backdrop-blur-sm text-white hover:bg-white hover:text-black transition-all"
                   data-testid={`remove-wishlist-${item.id}`}
                 >
                   <Trash2 className="w-4 h-4" />
@@ -82,7 +96,7 @@ const WishlistPage = () => {
                     <img
                       src={item.image}
                       alt={item.name}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       loading="lazy"
                     />
                   </div>
@@ -92,24 +106,25 @@ const WishlistPage = () => {
                 {!item.soldOut && (
                   <button
                     onClick={() => handleQuickAdd(item)}
-                    className="absolute bottom-4 left-4 right-4 bg-black text-white py-3 text-xs font-bold uppercase tracking-wider opacity-0 translate-y-4 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300"
+                    className="absolute bottom-0 left-0 right-0 bg-white text-black py-4 text-xs font-bold uppercase tracking-wider opacity-0 translate-y-full group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300 flex items-center justify-center gap-2"
                     data-testid={`quick-add-${item.id}`}
                   >
-                    <span className="flex items-center justify-center gap-2">
-                      <ShoppingBag className="w-4 h-4" /> Quick Add
-                    </span>
+                    <ShoppingBag className="w-4 h-4" /> Quick Add
                   </button>
                 )}
               </div>
               
               {/* Product Info */}
-              <div className="mt-4 flex flex-col items-start gap-1">
+              <div className="mt-4">
                 <Link to={`/product/${item.id}`}>
-                  <h3 className="font-bold uppercase tracking-tight text-sm md:text-base line-clamp-2 hover:underline underline-offset-4">
+                  <h3 
+                    className="font-bold uppercase tracking-tight text-sm md:text-base text-white hover:text-white/80 transition-colors line-clamp-2"
+                    style={{ fontFamily: 'Anton, sans-serif' }}
+                  >
                     {item.name}
                   </h3>
                 </Link>
-                <span className="font-mono text-sm text-black/60">
+                <span className="font-mono text-sm text-white/50 mt-1 block">
                   ${item.price.toFixed(2)}
                 </span>
               </div>

@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import ProductCard from '../components/ui/ProductCard';
+import { Link } from 'react-router-dom';
+import ProductCard from '../components/ProductCard';
 import { products, categories } from '../data/products';
-import { Filter, X } from 'lucide-react';
 
 const ShopPage = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [sortBy, setSortBy] = useState('default');
-  const [showFilters, setShowFilters] = useState(false);
 
   const filteredProducts = selectedCategory === 'all'
     ? products
@@ -24,96 +23,38 @@ const ShopPage = () => {
     <div className="min-h-screen" data-testid="shop-page">
       {/* Header */}
       <motion.div
-        className="p-8 md:p-12 lg:p-16 pb-0"
+        className="px-8 md:px-16 pt-8 pb-12"
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
       >
-        <span className="text-xs font-mono uppercase tracking-widest text-black/40 mb-2 block">
+        <span className="text-xs font-mono uppercase tracking-widest text-white/40 mb-2 block">
           Browse
         </span>
-        <h1 className="section-heading mb-4">All Products</h1>
-        <p className="text-black/60 max-w-lg">
+        <h1 
+          className="text-5xl md:text-7xl font-bold uppercase tracking-tight mb-4"
+          style={{ fontFamily: 'Anton, sans-serif' }}
+        >
+          All <span className="text-white/30">Products</span>
+        </h1>
+        <p className="text-white/60 max-w-lg">
           Explore our complete collection of premium streetwear essentials.
         </p>
       </motion.div>
 
       {/* Filters Bar */}
-      <div className="sticky top-16 z-20 bg-white border-b border-black/5 p-4 md:px-12 lg:px-16">
-        <div className="flex items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <button
-              onClick={() => setShowFilters(!showFilters)}
-              className="flex items-center gap-2 text-sm font-medium uppercase tracking-wider hover:text-black/60 transition-colors md:hidden"
-              data-testid="toggle-filters"
-            >
-              <Filter className="w-4 h-4" />
-              Filters
-            </button>
-            
-            {/* Desktop Category Pills */}
-            <div className="hidden md:flex items-center gap-2 flex-wrap">
-              <button
-                onClick={() => setSelectedCategory('all')}
-                className={`px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all ${
-                  selectedCategory === 'all'
-                    ? 'bg-black text-white'
-                    : 'bg-black/5 text-black hover:bg-black/10'
-                }`}
-                data-testid="filter-all"
-              >
-                All
-              </button>
-              {categories.map(category => (
-                <button
-                  key={category.id}
-                  onClick={() => setSelectedCategory(category.slug)}
-                  className={`px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all ${
-                    selectedCategory === category.slug
-                      ? 'bg-black text-white'
-                      : 'bg-black/5 text-black hover:bg-black/10'
-                  }`}
-                  data-testid={`filter-${category.slug}`}
-                >
-                  {category.name}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <span className="text-sm text-black/40 hidden sm:block">
-              {sortedProducts.length} products
-            </span>
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-              className="input-field text-sm py-2"
-              data-testid="sort-select"
-            >
-              <option value="default">Default</option>
-              <option value="price-low">Price: Low to High</option>
-              <option value="price-high">Price: High to Low</option>
-              <option value="name">Name A-Z</option>
-            </select>
-          </div>
-        </div>
-
-        {/* Mobile Filters */}
-        {showFilters && (
-          <motion.div
-            className="mt-4 flex flex-wrap gap-2 md:hidden"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-          >
+      <div className="sticky top-20 z-20 bg-[#0a0a0a]/95 backdrop-blur-xl border-y border-white/5 px-8 md:px-16 py-4">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          {/* Category Pills */}
+          <div className="flex items-center gap-2 flex-wrap">
             <button
               onClick={() => setSelectedCategory('all')}
-              className={`px-3 py-1 text-xs font-bold uppercase tracking-wider transition-all ${
+              className={`px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all border ${
                 selectedCategory === 'all'
-                  ? 'bg-black text-white'
-                  : 'bg-black/5 text-black'
+                  ? 'bg-white text-black border-white'
+                  : 'bg-transparent text-white/60 border-white/20 hover:border-white/40'
               }`}
+              data-testid="filter-all"
             >
               All
             </button>
@@ -121,30 +62,48 @@ const ShopPage = () => {
               <button
                 key={category.id}
                 onClick={() => setSelectedCategory(category.slug)}
-                className={`px-3 py-1 text-xs font-bold uppercase tracking-wider transition-all ${
+                className={`px-4 py-2 text-xs font-bold uppercase tracking-wider transition-all border ${
                   selectedCategory === category.slug
-                    ? 'bg-black text-white'
-                    : 'bg-black/5 text-black'
+                    ? 'bg-white text-black border-white'
+                    : 'bg-transparent text-white/60 border-white/20 hover:border-white/40'
                 }`}
+                data-testid={`filter-${category.slug}`}
               >
                 {category.name}
               </button>
             ))}
-          </motion.div>
-        )}
+          </div>
+
+          <div className="flex items-center gap-4">
+            <span className="text-sm text-white/40">
+              {sortedProducts.length} products
+            </span>
+            <select
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value)}
+              className="bg-transparent border border-white/20 px-4 py-2 text-sm text-white outline-none focus:border-white/40"
+              data-testid="sort-select"
+            >
+              <option value="default" className="bg-[#0a0a0a]">Default</option>
+              <option value="price-low" className="bg-[#0a0a0a]">Price: Low to High</option>
+              <option value="price-high" className="bg-[#0a0a0a]">Price: High to Low</option>
+              <option value="name" className="bg-[#0a0a0a]">Name A-Z</option>
+            </select>
+          </div>
+        </div>
       </div>
 
       {/* Products Grid */}
-      <div className="p-8 md:p-12 lg:p-16">
+      <div className="px-8 md:px-16 py-12">
         {sortedProducts.length > 0 ? (
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 lg:gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8">
             {sortedProducts.map((product, index) => (
               <ProductCard key={product.id} product={product} index={index} />
             ))}
           </div>
         ) : (
           <div className="text-center py-20">
-            <p className="text-black/40">No products found in this category.</p>
+            <p className="text-white/40">No products found in this category.</p>
           </div>
         )}
       </div>
